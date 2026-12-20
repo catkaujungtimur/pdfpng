@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -169,7 +170,7 @@
       Home
     </a>
 
-    <h1>Satukan PDF,<br>Jangan lupa Sarapan.</h1>
+    <h1>Satukan PDF, <br>jangan lupa sarapan.</h1>
 
     <div class="drop" id="drop" tabindex="0" role="button" aria-label="Pilih atau taruh file PDF atau ZIP">
       <input type="file" id="fileInput" accept=".pdf,.zip,application/pdf,application/zip,application/x-zip-compressed" multiple style="display:none">
@@ -178,18 +179,6 @@
       <div class="drop-sub">Bisa banyak file sekaligus · ZIP berisi banyak PDF juga bisa</div>
       <div class="drop-sub">mau PDF 1 halaman, 2 halaman, 3 halaman, 10 halaman, terserah. bebas.</div>
     </div>
-
-    <div class="dpi-row">
-      <span class="row-label">Resolusi:</span>
-      <select id="dpiSelect">
-        <option value="px1750" selected>1750 px — ukuran minimal jelas A4 dengan foto</option>
-        <option value="px1500">1500 px — ukuran minimal jelas A4 tanpa foto</option>
-        <option value="custom-px">Input manual (pixel)</option>
-      </select>
-      <input type="number" id="customPxInput" class="custom-input" placeholder="Lebar px, mis. 2480"
-        min="500" max="12000" style="display:none;">
-    </div>
-    <p style="font-size:11px;color:var(--ink-soft);margin:4px 0 0;">Semakin besar resolusi, semakin bagus hasilnya, tapi semakin besar juga ukurannya.</p>
 
     <div class="dpi-row">
       <span class="row-label">Mode:</span>
@@ -201,6 +190,17 @@
     </div>
 
     <div class="dpi-row">
+      <span class="row-label">Resolusi:</span>
+      <select id="dpiSelect">
+        <option value="px2480" selected>2480 px — setara 300 DPI</option>
+        <option value="custom-px">Input manual (pixel)</option>
+      </select>
+      <input type="number" id="customPxInput" class="custom-input" placeholder="Lebar px, mis. 2480"
+        min="500" max="12000" style="display:none;">
+    </div>
+    <p style="font-size:11px;color:var(--ink-soft);margin:4px 0 0;">Semakin besar resolusi, semakin bagus hasilnya, tapi semakin besar juga ukurannya.</p>
+
+    <div class="dpi-row">
       <button class="btn" id="clearBtn" type="button" style="padding:6px 10px;">Bersihkan</button>
       <span id="queueProgress" class="queue-progress" style="display:none;"></span>
     </div>
@@ -209,7 +209,7 @@
     <div class="summary" id="summary" style="display:none;"></div>
 
     <footer>
-      pdfpng · adalah alat bantu yang tidak penting . </br> Untuk mengerjakan sesuatu yang juga tidak penting . 
+      pdfpng. adalah alat bantu yang tidak penting. untuk mengerjakan sesuatu yang juga tidak penting. 
     </footer>
   </div>
 
@@ -251,7 +251,7 @@ const ratioSelect = document.getElementById('ratioSelect');
 const clearBtn = document.getElementById('clearBtn');
 
 // Ambil DPI yang sedang berlaku dari pilihan dropdown resolusi.
-// "px1750"/"px1500": preset pixel tetap (hasil eksperimen langsung di PPT).
+// "px2480": preset pixel tetap (lebar A4 setara 300 DPI).
 // "custom-px": pixel bebas dari pengguna.
 // Pixel & DPI itu cuma dua cara menyebut angka yang sama untuk kertas
 // berukuran tetap (sisi 210mm): dpi = pixel × 25.4 / 210.
@@ -259,8 +259,7 @@ function pxToDpi(px){ return px * 25.4 / 210; }
 
 function getSelectedDpi(){
   const val = dpiSelect.value;
-  if (val === 'px1750') return pxToDpi(1750);
-  if (val === 'px1500') return pxToDpi(1500);
+  if (val === 'px2480') return 300; // persis 300 DPI -> 2480x3508 px
   // 'custom-px'
   let px = parseInt(customPxInput.value, 10);
   if (!px || px < 300) px = 300;
